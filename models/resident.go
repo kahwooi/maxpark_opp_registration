@@ -6,12 +6,12 @@ type ResidentRegisterForm struct {
 	ContactEmail            string                  `json:"contactEmail" validate:"omitempty,email,min=5,max=32"`
 	ResidentAddressLine1    string                  `json:"residentAddressLine1" validate:"omitempty,min=5,max=48"`
 	ResidentAddressLine2    string                  `json:"residentAddressLine2" validate:"omitempty,max=48"`
-	TinNumber               string                  `json:"tinNumber" validate:"omitempty,min=5,max=16"`
+	TinNumber               string                  `json:"tinNumber" validate:"required,min=5,max=16"`
 	IsTenant                bool                    `json:"isTenant"`
 	ResidentPlates          []ResidentPlates        `json:"residentPlates"`
 	ResidentSupportingFiles ResidentSupportingFiles `json:"residentSupportingFiles"`
-	IDType                  string                  `json:"idType" validate:"omitempty"`
-	IDNumber                string                  `json:"idNumber" validate:"omitempty,min=5,max=16"`
+	IDType                  string                  `json:"idType" validate:"required"`
+	IDNumber                string                  `json:"idNumber" validate:"required,min=5,max=16"`
 	VehiclePassType         string                  `json:"vehiclePassType" validate:"omitempty"`
 	CardType                string                  `json:"cardType" validate:"omitempty"`
 }
